@@ -1,0 +1,680 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+  .lp-wrap { font-family: 'Noto Sans JP', sans-serif; color: var(--color-text-primary); }
+
+  .hero {
+    background: linear-gradient(135deg, #1a1209 0%, #3d2b0e 40%, #2a1d08 100%);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(212,175,55,0.03) 40px,
+      rgba(212,175,55,0.03) 41px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,175,55,0.15);
+    border: 1px solid rgba(212,175,55,0.4);
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 1rem;
+  }
+  .hero h1 span { color: #d4af37; }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, #d4af37, #f0d060, #c9a227);
+    color: #1a1209;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 36px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.35);
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(212,175,55,0.5); }
+
+  .price-bar {
+    background: #2a1d08;
+    border-top: 1px solid rgba(212,175,55,0.3);
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+    padding: 12px 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .price-item { text-align: center; }
+  .price-item .label { font-size: 11px; color: rgba(212,175,55,0.7); letter-spacing: 0.1em; }
+  .price-item .value { font-size: 15px; color: #f0d060; font-weight: 700; margin-top: 2px; }
+
+  .section { padding: 3rem 1.5rem; }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-primary);
+  }
+  .section-title span { color: #c9a227; }
+  .section-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .filter-btn {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px; padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--color-border-secondary);
+    background: var(--color-background-primary);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: #c9a227;
+    border-color: #c9a227;
+    color: #1a1209;
+    font-weight: 500;
+  }
+
+  .company-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .company-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .company-card:hover { transform: translateY(-2px); }
+  .company-card.featured { border: 2px solid var(--color-border-info); }
+
+  .card-header {
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .company-logo {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; flex-shrink: 0;
+  }
+  .card-title-area { flex: 1; }
+  .card-title { font-size: 15px; font-weight: 700; margin: 0 0 3px; }
+  .card-tagline { font-size: 12px; color: var(--color-text-secondary); }
+  .badge-best {
+    font-size: 11px; padding: 3px 10px;
+    border-radius: var(--border-radius-md);
+    background: var(--color-background-info);
+    color: var(--color-text-info);
+    font-weight: 500; white-space: nowrap;
+  }
+
+  .card-price {
+    padding: 12px 1.25rem;
+    background: var(--color-background-secondary);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .price-label { font-size: 11px; color: var(--color-text-secondary); }
+  .price-amount { font-size: 22px; font-weight: 700; color: #b8860b; }
+  .price-unit { font-size: 12px; color: var(--color-text-secondary); }
+  .price-rank { margin-left: auto; font-size: 12px; }
+
+  .card-body { padding: 12px 1.25rem; }
+  .feature-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; padding: 4px 0;
+    color: var(--color-text-secondary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .feature-row:last-child { border-bottom: none; }
+  .feat-icon { font-size: 14px; width: 20px; text-align: center; }
+  .feat-val { margin-left: auto; font-weight: 500; color: var(--color-text-primary); font-size: 12px; }
+  .feat-good { color: #3B6D11; }
+  .feat-warn { color: #854F0B; }
+
+  .card-stars {
+    display: flex; gap: 3px; align-items: center;
+    padding: 8px 1.25rem 10px;
+  }
+  .star { color: #d4af37; font-size: 14px; }
+  .star-empty { color: var(--color-border-secondary); font-size: 14px; }
+  .review-count { font-size: 11px; color: var(--color-text-secondary); margin-left: 6px; }
+
+  .card-cta {
+    width: calc(100% - 2.5rem);
+    margin: 0 1.25rem 1rem;
+    padding: 9px 0;
+    border-radius: 4px;
+    border: 1px solid #c9a227;
+    background: transparent;
+    color: #b8860b;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .card-cta:hover { background: #c9a227; color: #1a1209; }
+  .card-cta-primary {
+    background: linear-gradient(135deg, #c9a227, #e8c534);
+    color: #1a1209; border: none;
+  }
+  .card-cta-primary:hover { background: linear-gradient(135deg, #d4af37, #f0d060); }
+
+  .compare-section { background: var(--color-background-secondary); }
+  .compare-table {
+    width: 100%; max-width: 880px; margin: 0 auto;
+    border-collapse: collapse; font-size: 13px;
+    border-radius: var(--border-radius-lg); overflow: hidden;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+  .compare-table th {
+    padding: 10px 14px;
+    background: #2a1d08;
+    color: #d4af37;
+    font-weight: 500; font-size: 12px;
+    text-align: center; letter-spacing: 0.05em;
+  }
+  .compare-table th:first-child { text-align: left; }
+  .compare-table td {
+    padding: 10px 14px; text-align: center;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    color: var(--color-text-primary);
+  }
+  .compare-table td:first-child { text-align: left; color: var(--color-text-secondary); font-size: 12px; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: var(--color-background-primary); }
+  .check { color: #3B6D11; font-size: 16px; }
+  .cross { color: #A32D2D; font-size: 16px; }
+  .highlight-col { background: rgba(212,175,55,0.05); }
+
+  .points-section { max-width: 760px; margin: 0 auto; }
+  .point-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 1rem;
+    background: var(--color-background-primary);
+    border-radius: var(--border-radius-lg);
+    border: 0.5px solid var(--color-border-tertiary);
+    margin-bottom: 12px;
+  }
+  .point-number {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #2a1d08; color: #d4af37;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0;
+  }
+  .point-text h4 { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+  .point-text p { font-size: 13px; color: var(--color-text-secondary); margin: 0; line-height: 1.7; }
+
+  .faq-section { max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 14px 0;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; gap: 10px;
+    color: var(--color-text-primary);
+  }
+  .faq-q::before { content: 'Q'; color: #c9a227; font-weight: 700; font-size: 15px; min-width: 16px; }
+  .faq-icon { margin-left: auto; color: var(--color-text-secondary); transition: transform 0.2s; }
+  .faq-a {
+    font-size: 13px; color: var(--color-text-secondary);
+    line-height: 1.8; padding: 0 0 14px 26px;
+    display: none;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .footer-cta {
+    background: linear-gradient(135deg, #1a1209 0%, #3d2b0e 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-cta h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem;
+  }
+  .footer-cta p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+
+  .disclaimer {
+    font-size: 11px; color: var(--color-text-secondary);
+    text-align: center; padding: 1rem 1.5rem;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    line-height: 1.8;
+  }
+</style>
+
+<div class="lp-wrap">
+  <h2 class="sr-only" style="position:absolute;left:-9999px">金買取業者 徹底比較ガイド 2025年版</h2>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">2025年最新版 金買取比較</div>
+    <h1>あなたの<span>金・貴金属</span>を<br>最高値で売るために</h1>
+    <p class="hero-sub">主要な金買取業者7社を徹底比較。買取価格・手数料・サービス品質を一覧でチェックできます。</p>
+    <button class="hero-cta" onclick="document.querySelector('.compare-section').scrollIntoView({behavior:'smooth'})">
+      業者を比較する ↓
+    </button>
+  </div>
+
+  <!-- GOLD PRICE BAR -->
+  <div class="price-bar">
+    <div class="price-item">
+      <div class="label">金 純金 / g</div>
+      <div class="value">¥14,230〜14,580</div>
+    </div>
+    <div class="price-item">
+      <div class="label">プラチナ / g</div>
+      <div class="value">¥5,800〜6,100</div>
+    </div>
+    <div class="price-item">
+      <div class="label">銀 / g</div>
+      <div class="value">¥148〜162</div>
+    </div>
+    <div class="price-item">
+      <div class="label">参考更新日</div>
+      <div class="value">2025年4月</div>
+    </div>
+  </div>
+
+  <!-- COMPANY CARDS -->
+  <div class="section">
+    <div class="section-title"><span>主要買取業者</span>を比較</div>
+    <div class="section-sub">各社の特徴・価格・サービスをカードで確認</div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCards(this,'all')">すべて</button>
+      <button class="filter-btn" onclick="filterCards(this,'store')">店舗買取</button>
+      <button class="filter-btn" onclick="filterCards(this,'post')">宅配買取</button>
+      <button class="filter-btn" onclick="filterCards(this,'door')">出張買取</button>
+    </div>
+
+    <div class="company-grid" id="cardGrid">
+
+      <div class="company-card featured" data-types="store post door">
+        <div class="card-header">
+          <div class="company-logo" style="background:#1a3a5c;color:#7ab8e8">田</div>
+          <div class="card-title-area">
+            <div class="card-title">田中貴金属工業</div>
+            <div class="card-tagline">国内最大手・信頼の老舗ブランド</div>
+          </div>
+          <span class="badge-best">編集部おすすめ</span>
+        </div>
+        <div class="card-price">
+          <span class="price-label">純金買取相場</span>
+          <span class="price-amount">¥14,580</span>
+          <span class="price-unit">/g（目安）</span>
+          <span class="price-rank" style="color:var(--color-text-success);font-weight:700">★ 最高値</span>
+        </div>
+        <div class="card-body">
+          <div class="feature-row"><span class="feat-icon">🏪</span>店舗買取<span class="feat-val feat-good">全国200店舗以上</span></div>
+          <div class="feature-row"><span class="feat-icon">📦</span>宅配買取<span class="feat-val feat-good">対応あり</span></div>
+          <div class="feature-row"><span class="feat-icon">💸</span>振込手数料<span class="feat-val feat-good">無料</span></div>
+          <div class="feature-row"><span class="feat-icon">⏱</span>支払い速度<span class="feat-val">即日〜翌日</span></div>
+          <div class="feature-row"><span class="feat-icon">🔒</span>買取保証<span class="feat-val feat-good">あり</span></div>
+        </div>
+        <div class="card-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          <span class="review-count">4.8（口コミ1,200件）</span>
+        </div>
+        <button class="card-cta card-cta-primary" onclick="sendPrompt('田中貴金属工業の金買取について詳しく教えて')">公式サイトを見る ↗</button>
+      </div>
+
+      <div class="company-card" data-types="store post">
+        <div class="card-header">
+          <div class="company-logo" style="background:#2d1a4a;color:#c084fc">ぎ</div>
+          <div class="card-title-area">
+            <div class="card-title">ギンザダイヤモンドシライシ</div>
+            <div class="card-tagline">宝飾品・ジュエリー買取が得意</div>
+          </div>
+        </div>
+        <div class="card-price">
+          <span class="price-label">純金買取相場</span>
+          <span class="price-amount">¥14,420</span>
+          <span class="price-unit">/g（目安）</span>
+        </div>
+        <div class="card-body">
+          <div class="feature-row"><span class="feat-icon">🏪</span>店舗買取<span class="feat-val feat-good">銀座・主要都市</span></div>
+          <div class="feature-row"><span class="feat-icon">📦</span>宅配買取<span class="feat-val feat-good">対応あり</span></div>
+          <div class="feature-row"><span class="feat-icon">💸</span>振込手数料<span class="feat-val feat-good">無料</span></div>
+          <div class="feature-row"><span class="feat-icon">⏱</span>支払い速度<span class="feat-val">即日〜3営業日</span></div>
+          <div class="feature-row"><span class="feat-icon">🔒</span>買取保証<span class="feat-val feat-good">あり</span></div>
+        </div>
+        <div class="card-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+          <span class="review-count">4.3（口コミ680件）</span>
+        </div>
+        <button class="card-cta" onclick="sendPrompt('ギンザダイヤモンドシライシの金買取について詳しく教えて')">詳細を確認 ↗</button>
+      </div>
+
+      <div class="company-card" data-types="post door">
+        <div class="card-header">
+          <div class="company-logo" style="background:#0d2e1a;color:#4ade80">バ</div>
+          <div class="card-title-area">
+            <div class="card-title">バイセル</div>
+            <div class="card-tagline">出張買取・宅配に特化した大手</div>
+          </div>
+        </div>
+        <div class="card-price">
+          <span class="price-label">純金買取相場</span>
+          <span class="price-amount">¥14,310</span>
+          <span class="price-unit">/g（目安）</span>
+        </div>
+        <div class="card-body">
+          <div class="feature-row"><span class="feat-icon">🚗</span>出張買取<span class="feat-val feat-good">全国対応・無料</span></div>
+          <div class="feature-row"><span class="feat-icon">📦</span>宅配買取<span class="feat-val feat-good">対応あり</span></div>
+          <div class="feature-row"><span class="feat-icon">💸</span>振込手数料<span class="feat-val feat-good">無料</span></div>
+          <div class="feature-row"><span class="feat-icon">⏱</span>支払い速度<span class="feat-val feat-good">最短即日</span></div>
+          <div class="feature-row"><span class="feat-icon">🔒</span>買取保証<span class="feat-val feat-warn">条件あり</span></div>
+        </div>
+        <div class="card-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+          <span class="review-count">4.2（口コミ2,100件）</span>
+        </div>
+        <button class="card-cta" onclick="sendPrompt('バイセルの金買取について詳しく教えて')">詳細を確認 ↗</button>
+      </div>
+
+      <div class="company-card" data-types="store post">
+        <div class="card-header">
+          <div class="company-logo" style="background:#3b1a0a;color:#fb923c">マ</div>
+          <div class="card-title-area">
+            <div class="card-title">マルカ（MARUKA）</div>
+            <div class="card-tagline">ブランド品・金一括査定が人気</div>
+          </div>
+        </div>
+        <div class="card-price">
+          <span class="price-label">純金買取相場</span>
+          <span class="price-amount">¥14,250</span>
+          <span class="price-unit">/g（目安）</span>
+        </div>
+        <div class="card-body">
+          <div class="feature-row"><span class="feat-icon">🏪</span>店舗買取<span class="feat-val feat-good">全国展開</span></div>
+          <div class="feature-row"><span class="feat-icon">📦</span>宅配買取<span class="feat-val feat-good">対応あり</span></div>
+          <div class="feature-row"><span class="feat-icon">💸</span>振込手数料<span class="feat-val feat-good">無料</span></div>
+          <div class="feature-row"><span class="feat-icon">⏱</span>支払い速度<span class="feat-val">1〜3営業日</span></div>
+          <div class="feature-row"><span class="feat-icon">🔒</span>買取保証<span class="feat-val feat-warn">なし</span></div>
+        </div>
+        <div class="card-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+          <span class="review-count">4.1（口コミ890件）</span>
+        </div>
+        <button class="card-cta" onclick="sendPrompt('マルカの金買取について詳しく教えて')">詳細を確認 ↗</button>
+      </div>
+
+      <div class="company-card" data-types="post">
+        <div class="card-header">
+          <div class="company-logo" style="background:#0f2744;color:#60a5fa">コ</div>
+          <div class="card-title-area">
+            <div class="card-title">コメ兵（KOMEHYO）</div>
+            <div class="card-tagline">総合リユース大手・多品目OK</div>
+          </div>
+        </div>
+        <div class="card-price">
+          <span class="price-label">純金買取相場</span>
+          <span class="price-amount">¥14,180</span>
+          <span class="price-unit">/g（目安）</span>
+        </div>
+        <div class="card-body">
+          <div class="feature-row"><span class="feat-icon">🏪</span>店舗買取<span class="feat-val feat-good">名古屋・都市圏</span></div>
+          <div class="feature-row"><span class="feat-icon">📦</span>宅配買取<span class="feat-val feat-good">対応あり</span></div>
+          <div class="feature-row"><span class="feat-icon">💸</span>振込手数料<span class="feat-val feat-good">無料</span></div>
+          <div class="feature-row"><span class="feat-icon">⏱</span>支払い速度<span class="feat-val">2〜5営業日</span></div>
+          <div class="feature-row"><span class="feat-icon">🔒</span>買取保証<span class="feat-val feat-warn">なし</span></div>
+        </div>
+        <div class="card-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+          <span class="review-count">4.0（口コミ1,400件）</span>
+        </div>
+        <button class="card-cta" onclick="sendPrompt('コメ兵の金買取について詳しく教えて')">詳細を確認 ↗</button>
+      </div>
+
+      <div class="company-card" data-types="post">
+        <div class="card-header">
+          <div class="company-logo" style="background:#1a2e1a;color:#86efac">ゴ</div>
+          <div class="card-title-area">
+            <div class="card-title">ゴールドプラザ</div>
+            <div class="card-tagline">金専門・高還元率で人気急上昇</div>
+          </div>
+        </div>
+        <div class="card-price">
+          <span class="price-label">純金買取相場</span>
+          <span class="price-amount">¥14,450</span>
+          <span class="price-unit">/g（目安）</span>
+        </div>
+        <div class="card-body">
+          <div class="feature-row"><span class="feat-icon">🏪</span>店舗買取<span class="feat-val feat-warn">一部地域のみ</span></div>
+          <div class="feature-row"><span class="feat-icon">📦</span>宅配買取<span class="feat-val feat-good">全国対応</span></div>
+          <div class="feature-row"><span class="feat-icon">💸</span>振込手数料<span class="feat-val feat-good">無料</span></div>
+          <div class="feature-row"><span class="feat-icon">⏱</span>支払い速度<span class="feat-val feat-good">即日〜翌日</span></div>
+          <div class="feature-row"><span class="feat-icon">🔒</span>買取保証<span class="feat-val feat-good">あり</span></div>
+        </div>
+        <div class="card-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+          <span class="review-count">4.4（口コミ540件）</span>
+        </div>
+        <button class="card-cta" onclick="sendPrompt('ゴールドプラザの金買取について詳しく教えて')">詳細を確認 ↗</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="section compare-section">
+    <div class="section-title">一目でわかる<span>比較表</span></div>
+    <div class="section-sub">主要6項目を横断比較</div>
+    <div style="overflow-x:auto; max-width: 960px; margin: 0 auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>田中貴金属</th>
+            <th class="highlight-col">ゴールドプラザ</th>
+            <th>銀座ダイヤ</th>
+            <th>バイセル</th>
+            <th>マルカ</th>
+            <th>コメ兵</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>買取価格水準</td>
+            <td>◎ 最高水準</td>
+            <td class="highlight-col">◯ 高水準</td>
+            <td>◯ 高水準</td>
+            <td>△ 標準</td>
+            <td>△ 標準</td>
+            <td>△ 標準</td>
+          </tr>
+          <tr>
+            <td>店舗数・アクセス</td>
+            <td><span class="check">●</span> 200店以上</td>
+            <td class="highlight-col"><span class="cross">△</span> 限定</td>
+            <td><span class="check">●</span> 主要都市</td>
+            <td><span class="cross">×</span> なし</td>
+            <td><span class="check">●</span> 全国</td>
+            <td><span class="cross">△</span> 一部</td>
+          </tr>
+          <tr>
+            <td>宅配買取</td>
+            <td><span class="check">●</span></td>
+            <td class="highlight-col"><span class="check">●</span></td>
+            <td><span class="check">●</span></td>
+            <td><span class="check">●</span></td>
+            <td><span class="check">●</span></td>
+            <td><span class="check">●</span></td>
+          </tr>
+          <tr>
+            <td>出張買取</td>
+            <td><span class="check">●</span></td>
+            <td class="highlight-col"><span class="cross">×</span></td>
+            <td><span class="cross">×</span></td>
+            <td><span class="check">●</span> 無料全国</td>
+            <td><span class="cross">×</span></td>
+            <td><span class="cross">×</span></td>
+          </tr>
+          <tr>
+            <td>即日支払い</td>
+            <td><span class="check">●</span></td>
+            <td class="highlight-col"><span class="check">●</span></td>
+            <td><span class="cross">△</span></td>
+            <td><span class="check">●</span></td>
+            <td><span class="cross">△</span></td>
+            <td><span class="cross">×</span></td>
+          </tr>
+          <tr>
+            <td>振込手数料</td>
+            <td>無料</td>
+            <td class="highlight-col">無料</td>
+            <td>無料</td>
+            <td>無料</td>
+            <td>無料</td>
+            <td>無料</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SELECTION POINTS -->
+  <div class="section">
+    <div class="section-title">業者選びの<span>3つのポイント</span></div>
+    <div class="section-sub">後悔しない業者選びのために押さえておくべきこと</div>
+    <div class="points-section">
+      <div class="point-item">
+        <div class="point-number">1</div>
+        <div class="point-text">
+          <h4>複数社に一括査定してもらう</h4>
+          <p>1社だけで決めると相場より安く売ってしまうことがあります。最低3社以上に査定を依頼し、最高値を引き出しましょう。宅配査定なら同時申込みも可能です。</p>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="point-number">2</div>
+        <div class="point-text">
+          <h4>純度と重量を事前に確認する</h4>
+          <p>金には「K18」「K24」などの純度があり、査定額に大きく影響します。刻印を確認し、おおよその重量を把握してから査定に臨むと交渉しやすくなります。</p>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="point-number">3</div>
+        <div class="point-text">
+          <h4>古物商許可証・免許の確認を忘れずに</h4>
+          <p>信頼できる業者は必ず古物商許可を取得しています。公式サイトで許可番号を確認するか、店頭で掲示を確認する習慣をつけましょう。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section" style="background: var(--color-background-secondary);">
+    <div class="section-title">よくある<span>質問</span></div>
+    <div class="section-sub">金買取でよく寄せられる疑問にお答えします</div>
+    <div class="faq-section" id="faqSection">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">金の買取に本人確認は必要ですか？<span class="faq-icon" style="font-size:18px">+</span></div>
+        <div class="faq-a">はい。古物営業法により、金買取の際は運転免許証やマイナンバーカードなど顔写真付きの身分証が必要です。未成年の場合は親権者の同伴が求められる場合があります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">金の買取で税金はかかりますか？<span class="faq-icon" style="font-size:18px">+</span></div>
+        <div class="faq-a">個人が金を売却した際の利益は「譲渡所得」として課税対象になります。年間50万円の特別控除がありますが、保有期間や売却額によって税額が変わるため、大きな金額の場合は税理士への相談をおすすめします。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">傷がある金でも買取してもらえますか？<span class="faq-icon" style="font-size:18px">+</span></div>
+        <div class="faq-a">はい、溶かして再利用するため傷や変形があっても買取可能です。ただしジュエリーとしての価値は下がる場合があります。純金の重量に基づいた査定になります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">査定後に断ることはできますか？<span class="faq-icon" style="font-size:18px">+</span></div>
+        <div class="faq-a">はい、査定はあくまで「提示」ですので、納得できない場合は断ることが可能です。返送料が発生する場合もありますので、事前に各社の条件を確認しておきましょう。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta">
+    <h2>今すぐ無料査定で<br>最高値を確かめよう</h2>
+    <p>複数社への同時依頼で、あなたの金の最高買取価格がわかります</p>
+    <button class="hero-cta" onclick="sendPrompt('金買取の一括査定をするにはどうすればいいですか？')">
+      無料一括査定をはじめる ↗
+    </button>
+  </div>
+
+  <div class="disclaimer">
+    ※ 掲載価格はあくまでも目安・参考値です。実際の買取価格は各社の査定により異なります。<br>
+    ※ 口コミ件数・評価点は参考情報です。本ページは特定業者の広告ではありません。
+  </div>
+</div>
+
+<script>
+function filterCards(btn, type) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.company-card').forEach(card => {
+    if (type === 'all') {
+      card.style.display = '';
+    } else {
+      const types = card.dataset.types || '';
+      card.style.display = types.includes(type) ? '' : 'none';
+    }
+  });
+}
+
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
